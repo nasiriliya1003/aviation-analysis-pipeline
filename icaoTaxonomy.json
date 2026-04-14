@@ -1,0 +1,2341 @@
+{
+  "metadata": {
+    "source": "ICAO ADREP / ECCAIRS Aviation Data Definition Standard",
+    "version": "1.3.0.12",
+    "attribute_id": 430,
+    "attribute_name": "Occurrence Category",
+    "document_reference": "ECCAIRS Aviation 1.3.0.12 VL for AttrID: 430 – Occurrence category, 29 April 2013",
+    "total_categories": 36,
+    "notes": "Rebuilt for context-augmented labeling. All 36 ICAO occurrence categories included with full definitions, usage notes, co-coding rules, disambiguation guidance, and labeling keywords."
+  },
+  "occurrence_categories": {
+    "ADRM": {
+      "code": "ADRM",
+      "number": 24,
+      "name": "Aerodrome",
+      "full_name": "Occurrences involving aerodrome design, service, or functionality issues",
+      "definition": "Occurrences involving aerodrome design, service, or functionality issues.",
+      "usage_notes": [
+        "Includes deficiencies/issues associated with State-approved Aerodrome runways, taxiways, ramp area, parking area, buildings and structures, Crash/Fire/Rescue (CFR) services, obstacles on the Aerodrome property, lighting, markings, signage, procedures, policies, and standards.",
+        "Examples include closed runways, improperly marked runways, construction interference, lighting failures, signage limitations, etc.",
+        "Occurrences do not necessarily involve an aircraft.",
+        "Effects of Aerodrome design are also included here. For example, building layout and architecture which leads to surface wind disruptions would be coded as both ADRM and Wind shear or Thunderstorm (WSTRW) or Turbulence Encounter (TURB) as appropriate.",
+        "Includes heliports (excludes unprepared or natural landing sites).",
+        "Includes loose foreign objects on aerodromes and on heliports (excludes unprepared or natural landing sites).",
+        "Includes failure of winch launch equipment for gliders."
+      ],
+      "examples": [
+        "Closed runway not properly NOTAMed",
+        "Improperly marked runway thresholds",
+        "Construction equipment encroaching on taxiway",
+        "Aerodrome lighting failure",
+        "Inadequate signage at complex intersection",
+        "CFR service response failure",
+        "Foreign object debris (FOD) on runway",
+        "Building-induced wind shear at aerodrome"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all, occurrences may not involve aircraft",
+      "related_codes": [
+        "WSTRW",
+        "TURB",
+        "RI",
+        "RE",
+        "GCOL"
+      ],
+      "co_coding_rules": [
+        "If aerodrome design causes wind disruptions, code both ADRM and WSTRW or TURB as appropriate."
+      ],
+      "exclusions": [
+        "Unprepared or natural landing sites are excluded.",
+        "Helicopter unprepared or natural landing sites excluded for FOD."
+      ],
+      "disambiguation": {
+        "vs_RI": "RI covers the incursion event itself; ADRM covers the aerodrome infrastructure deficiency that may have contributed.",
+        "vs_RAMP": "RAMP covers ground handling operations; ADRM covers aerodrome design/service/infrastructure issues."
+      },
+      "labeling_keywords": [
+        "aerodrome",
+        "airport",
+        "runway condition",
+        "taxiway",
+        "ramp area",
+        "lighting failure",
+        "signage",
+        "markings",
+        "construction",
+        "FOD",
+        "foreign object",
+        "CFR",
+        "fire rescue",
+        "heliport",
+        "winch",
+        "glider launch",
+        "aerodrome design",
+        "aerodrome service"
+      ]
+    },
+    "AMAN": {
+      "code": "AMAN",
+      "number": 1,
+      "name": "Abrupt Manoeuvre",
+      "full_name": "The intentional abrupt maneuvering of the aircraft by the flight crew",
+      "definition": "The intentional abrupt maneuvering of the aircraft by the flight crew.",
+      "usage_notes": [
+        "This category includes the intentional maneuvering of the aircraft to avoid a collision with terrain, objects/obstacles, weather or other aircraft. The effect of intentional maneuvering is the key consideration.",
+        "Abrupt maneuvering may also result in a loss of control or system/component failure or malfunction. In this case, the event is coded under both categories (e.g., AMAN and LOC-I, AMAN and SCF-NP, or AMAN and SCF-PP).",
+        "Abrupt maneuvering may also occur on ground; examples include hard braking maneuver, rapid change of direction to avoid collisions, etc."
+      ],
+      "examples": [
+        "Sudden pull-up to avoid terrain",
+        "Aggressive bank to avoid another aircraft",
+        "Hard braking to avoid runway collision",
+        "Evasive climb to avoid obstacle",
+        "Rapid direction change on ground to avoid vehicle"
+      ],
+      "phase_of_flight": [
+        "all",
+        "ground"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "LOC-I",
+        "SCF-NP",
+        "SCF-PP",
+        "CFIT",
+        "MAC"
+      ],
+      "co_coding_rules": [
+        "If AMAN results in loss of control inflight, also code LOC-I.",
+        "If AMAN results in a system/component failure, also code SCF-NP or SCF-PP as appropriate.",
+        "AMAN is intentional — the intent to maneuver is what distinguishes it from an inadvertent deviation."
+      ],
+      "exclusions": [
+        "Unintentional deviations from flight path are not AMAN — use LOC-I.",
+        "Automatic system responses (e.g., TCAS RA) without crew input are not AMAN unless the crew acts on them abruptly."
+      ],
+      "disambiguation": {
+        "vs_LOC-I": "AMAN is a deliberate crew action; LOC-I is unintended loss of control.",
+        "vs_CFIT": "CFIT is a collision or near-collision; AMAN is the avoidance maneuver that may prevent CFIT."
+      },
+      "labeling_keywords": [
+        "abrupt manoeuvre",
+        "evasive action",
+        "sudden pull-up",
+        "hard braking",
+        "avoidance maneuver",
+        "intentional maneuver",
+        "aggressive turn",
+        "pilot input",
+        "avoid collision",
+        "terrain avoidance",
+        "TCAS evasion",
+        "rapid change direction"
+      ]
+    },
+    "ARC": {
+      "code": "ARC",
+      "number": 2,
+      "name": "Abnormal Runway Contact",
+      "full_name": "Any landing or takeoff involving abnormal runway or landing surface contact",
+      "definition": "Any landing or takeoff involving abnormal runway or landing surface contact.",
+      "usage_notes": [
+        "Events such as hard/heavy landings, long/fast landings, off-center landings, crabbed landings, nose wheel first touchdown, tail strikes, and wingtip/nacelle strikes are included in this category.",
+        "Gear-up landings are also recorded here. However, if a system/component failure or malfunction occurred which led to the gear-up landing, the event is also coded under the appropriate SCF category.",
+        "Do not use this category for runway contacts after losing control, e.g., runway contact after takeoff.",
+        "Occurrences in which the gear collapses during the takeoff run or the landing roll are not included here except if a condition in the usage notes above has been met.",
+        "Throughout this document the term runway or landing area is taken in its broadest sense and includes runways, landing strips, waterways, unimproved landing areas, and landing pads (which may include offshore platforms, building roofs, roads, ships, and fields).",
+        "Does not include helicopter hard/heavy landings after an off-field emergency autorotation when there was no intention to land before the autorotation was entered.",
+        "Includes (tail) rotor striking the intended landing surface during takeoff and landing. However, collisions with obstacles during takeoff and landing, such as trees or walls, should be coded under CTOL.",
+        "Does not include off-field landing by gliders."
+      ],
+      "examples": [
+        "Hard/heavy landing causing structural damage",
+        "Long/fast landing with late touchdown",
+        "Off-center landing",
+        "Crabbed landing with side load",
+        "Nose wheel first touchdown",
+        "Tail strike during takeoff rotation",
+        "Wingtip strike during landing",
+        "Nacelle strike on landing",
+        "Gear-up landing",
+        "Tail rotor contact with landing pad"
+      ],
+      "phase_of_flight": [
+        "landing",
+        "takeoff"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "SCF-NP",
+        "USOS",
+        "CTOL"
+      ],
+      "co_coding_rules": [
+        "If a system/component failure led to the abnormal contact (e.g., gear malfunction causing gear-up landing), also code SCF-NP or SCF-PP.",
+        "Do NOT use ARC in conjunction with USOS."
+      ],
+      "exclusions": [
+        "Runway contact after loss of control — use LOC-G or LOC-I.",
+        "Off-field landings by gliders.",
+        "Helicopter hard landings after emergency autorotation with no prior landing intent.",
+        "Obstacle strikes during takeoff/landing (trees, walls) — use CTOL."
+      ],
+      "disambiguation": {
+        "vs_USOS": "USOS is a touchdown off the runway surface entirely; ARC is abnormal contact on the intended runway/landing area. Do NOT use both together.",
+        "vs_CTOL": "CTOL involves striking an obstacle (tree, wall, wire) during takeoff/landing; ARC involves abnormal contact with the landing surface itself.",
+        "vs_LOC-G": "LOC-G is loss of control on the ground; ARC is an abnormal but not necessarily out-of-control contact event."
+      },
+      "labeling_keywords": [
+        "hard landing",
+        "heavy landing",
+        "tail strike",
+        "gear up landing",
+        "nose wheel first",
+        "off center landing",
+        "crabbed landing",
+        "wingtip strike",
+        "nacelle strike",
+        "fast landing",
+        "long landing",
+        "abnormal touchdown",
+        "firm landing",
+        "landing overweight"
+      ]
+    },
+    "ATM": {
+      "code": "ATM",
+      "number": 25,
+      "name": "ATM/CNS",
+      "full_name": "Occurrences involving Air Traffic Management or Communications, Navigation, or Surveillance service issues",
+      "definition": "Occurrences involving Air traffic management (ATM) or communications, navigation, or surveillance (CNS) service issues.",
+      "usage_notes": [
+        "Includes ATC facility/personnel failure/degradation, CNS service failure/degradation, procedures, policies, and standards.",
+        "Examples include NAVAID outage, NAVAID service error, controller error, supervisor error, ATC computer failure, radar failure, and navigation satellite failure.",
+        "Occurrences do not necessarily involve an aircraft.",
+        "ATM includes all of the facilities, equipment, personnel, and procedures involved in the provision of state-approved Air Traffic Services."
+      ],
+      "examples": [
+        "NAVAID (VOR/ILS/NDB) outage",
+        "NAVAID service error causing incorrect guidance",
+        "ATC controller error (incorrect clearance, sequencing error)",
+        "ATC supervisor error",
+        "ATC radar system failure",
+        "ATC computer failure",
+        "GPS/GNSS signal failure or degradation",
+        "Incorrect or conflicting ATC instruction",
+        "Loss of radio communication (two-way radio failure at ATC end)",
+        "Frequency congestion or communication failure"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all, occurrences may not involve aircraft",
+      "related_codes": [
+        "MAC",
+        "RI",
+        "CFIT",
+        "SCF-NP"
+      ],
+      "co_coding_rules": [
+        "If an ATM failure contributes to a mid-air collision or near miss, also code MAC.",
+        "If an ATM failure contributes to a runway incursion, also code RI."
+      ],
+      "exclusions": [
+        "Aircraft-side navigation equipment failures — use SCF-NP.",
+        "Pilot navigation errors without ATM system involvement — use other categories as appropriate."
+      ],
+      "disambiguation": {
+        "vs_SCF-NP": "ATM covers ATC/CNS system and service failures; SCF-NP covers failures of aircraft-installed systems.",
+        "vs_MAC": "ATM is the contributing factor (ATC failure); MAC is the resulting event (airprox/collision). Both can be coded together."
+      },
+      "labeling_keywords": [
+        "ATC error",
+        "controller error",
+        "NAVAID",
+        "ILS failure",
+        "VOR failure",
+        "radar failure",
+        "ATC computer",
+        "GPS failure",
+        "GNSS",
+        "CNS",
+        "communication failure",
+        "ATC instruction",
+        "separation",
+        "air traffic management",
+        "surveillance failure",
+        "ATIS",
+        "clearance error"
+      ]
+    },
+    "BIRD": {
+      "code": "BIRD",
+      "number": 29,
+      "name": "Birdstrike",
+      "full_name": "Occurrences involving collisions or near collisions with birds",
+      "definition": "A collision or near collision with or ingestion of one or several birds.",
+      "usage_notes": [
+        "May occur in any phase of flight.",
+        "Bird strikes were previously categorized as 'other'. Users may wish to update historic data by replacing 'other' with 'BIRD' where the occurrence involved a bird strike."
+      ],
+      "examples": [
+        "Bird ingested into engine during takeoff",
+        "Bird strike on windshield causing cracking",
+        "Multiple bird strikes during climbout",
+        "Bird strike on leading edge during approach",
+        "Near collision with flock of birds"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "SCF-PP",
+        "SCF-NP",
+        "WILD"
+      ],
+      "co_coding_rules": [
+        "If bird strike causes engine damage/failure, also code SCF-PP.",
+        "If bird strike causes airframe/system damage, also code SCF-NP.",
+        "BIRD is specifically for birds; for other wildlife on runway use WILD."
+      ],
+      "exclusions": [
+        "Non-bird wildlife encounters on runway — use WILD.",
+        "Other wildlife strikes in flight — may use WILD or OTHR."
+      ],
+      "disambiguation": {
+        "vs_WILD": "BIRD is exclusively for birds; WILD covers non-bird wildlife (deer, coyotes, etc.) on runways/movement areas. Birds on the runway use BIRD not WILD."
+      },
+      "labeling_keywords": [
+        "bird strike",
+        "bird ingestion",
+        "bird hit",
+        "avian",
+        "flock",
+        "seagull",
+        "geese",
+        "raptor",
+        "birdstrike",
+        "bird collision",
+        "engine bird ingestion",
+        "windshield bird"
+      ]
+    },
+    "CABIN": {
+      "code": "CABIN",
+      "number": 26,
+      "name": "Cabin Safety Events",
+      "full_name": "Miscellaneous occurrences in the passenger cabin of transport category aircraft",
+      "definition": "Miscellaneous occurrences in the passenger cabin of transport category aircraft.",
+      "usage_notes": [
+        "Includes significant events related to carry-on baggage, supplemental oxygen, or missing/non-operational cabin emergency equipment.",
+        "Includes inadvertent deployment of emergency equipment.",
+        "Includes medical emergency for a person other than a flight crewmember or a medical evacuation patient.",
+        "Excludes turbulence and other weather-related events, which are covered under TURB, ICE, or WSTRW respectively."
+      ],
+      "examples": [
+        "Overhead bin failure injuring passenger",
+        "Supplemental oxygen system malfunction",
+        "Missing life vest discovered during flight",
+        "Inadvertent deployment of emergency slide",
+        "Passenger medical emergency (not crew)",
+        "Carry-on baggage falling and injuring passenger",
+        "Non-operational cabin emergency equipment found",
+        "Inadvertent oxygen mask deployment"
+      ],
+      "phase_of_flight": [
+        "all airborne and ground phases for transport aircraft"
+      ],
+      "aircraft_applicability": "transport category aircraft only",
+      "related_codes": [
+        "EVAC",
+        "SCF-NP"
+      ],
+      "co_coding_rules": [
+        "If cabin event leads to evacuation, also code EVAC.",
+        "If cabin equipment malfunction is the cause, also code SCF-NP."
+      ],
+      "exclusions": [
+        "Turbulence-related cabin injuries — use TURB.",
+        "Icing-related events — use ICE.",
+        "Windshear/thunderstorm-related events — use WSTRW.",
+        "Medical emergencies for flight crewmembers — not CABIN.",
+        "Medical evacuation patients — not CABIN."
+      ],
+      "disambiguation": {
+        "vs_TURB": "Passenger injury due to turbulence is TURB, not CABIN. CABIN is for cabin-specific equipment/safety issues.",
+        "vs_EVAC": "CABIN covers the in-cabin event; EVAC covers the evacuation itself if it occurred."
+      },
+      "labeling_keywords": [
+        "cabin",
+        "passenger injury",
+        "overhead bin",
+        "carry-on baggage",
+        "oxygen mask",
+        "emergency slide",
+        "life vest",
+        "cabin equipment",
+        "medical emergency",
+        "passenger",
+        "cabin safety",
+        "emergency equipment",
+        "supplemental oxygen",
+        "inadvertent deployment"
+      ]
+    },
+    "CFIT": {
+      "code": "CFIT",
+      "number": 3,
+      "name": "Controlled Flight Into or Toward Terrain",
+      "full_name": "Inflight collision or near collision with terrain, water, or obstacle without indication of loss of control",
+      "definition": "Inflight collision or near collision with terrain, water, or obstacle without indication of loss of control.",
+      "usage_notes": [
+        "Use only for occurrences during airborne phases of flight.",
+        "Includes collisions with objects extending above the surface (towers, trees, power lines, cable car supports, transport wires, power cables, telephone lines, aerial masts).",
+        "Can occur during either Instrument Meteorological Conditions (IMC) or Visual Meteorological Conditions (VMC).",
+        "Includes instances when the cockpit crew is affected by visual illusions or degraded visual environment (e.g., black hole approaches, helicopter operations in brownout or whiteout conditions) that result in the aircraft being flown under control into terrain, water, or obstacles.",
+        "If control of the aircraft is lost (induced by crew, weather or equipment failure), do not use CFIT — use LOC-I instead.",
+        "For intentional low altitude operations (crop dusting, aerial work, SAR operations) use LALT instead of CFIT.",
+        "Do not use for intentional flight into terrain in manned aircraft or intentional ground impact of unmanned aircraft.",
+        "Code all collisions with obstacles during takeoff and landing under CTOL.",
+        "Code all suicides under SEC.",
+        "Do not use for runway undershoot/overshoot — use USOS.",
+        "Includes flying into terrain during transition into forward flight (rotorcraft).",
+        "For helicopter operations, not to be used for takeoff and landing phases, except when the occurrence involves flying into terrain during transition into forward flight."
+      ],
+      "examples": [
+        "Aircraft flown into mountainside in VMC with no control issue",
+        "ILS approach flown into terrain below glidepath",
+        "Black hole approach resulting in controlled impact with water",
+        "Helicopter in brownout flying into ground under control",
+        "Aircraft clipping power lines during low-level flight",
+        "Night VMC approach into rising terrain",
+        "Whiteout conditions leading to ground contact"
+      ],
+      "phase_of_flight": [
+        "airborne phases only"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "UIMC",
+        "LOC-I",
+        "LALT",
+        "CTOL",
+        "ATM"
+      ],
+      "co_coding_rules": [
+        "UIMC may be used as a precursor to CFIT.",
+        "Do NOT use CFIT and LOC-I for the same event — if control was lost, use LOC-I.",
+        "Do NOT use CFIT and LALT for the same event."
+      ],
+      "exclusions": [
+        "Loss of control leading to terrain contact — use LOC-I.",
+        "Intentional low altitude operations — use LALT.",
+        "Takeoff and landing phase obstacle strikes — use CTOL.",
+        "Runway undershoot/overshoot — use USOS.",
+        "Suicide — use SEC.",
+        "Helicopter takeoff and landing phases (except transition to forward flight)."
+      ],
+      "disambiguation": {
+        "vs_LOC-I": "CFIT = aircraft is under control but flies into terrain. LOC-I = control is lost before terrain contact. Mutually exclusive.",
+        "vs_LALT": "LALT = intentional low-level operation (crop duster, SAR). CFIT = unintentional terrain encounter. Mutually exclusive.",
+        "vs_CTOL": "CTOL = obstacle struck during takeoff or landing phase. CFIT = terrain/obstacle encounter during airborne cruise/approach (not takeoff/landing).",
+        "vs_USOS": "USOS = touchdown off the runway. CFIT = inflight terrain encounter."
+      },
+      "labeling_keywords": [
+        "CFIT",
+        "controlled flight into terrain",
+        "terrain impact",
+        "ground impact",
+        "wire strike",
+        "power line",
+        "mountain",
+        "terrain awareness",
+        "GPWS",
+        "EGPWS",
+        "terrain warning",
+        "black hole approach",
+        "brownout",
+        "whiteout",
+        "visual illusion",
+        "tower strike",
+        "controlled impact",
+        "flew into terrain"
+      ]
+    },
+    "CTOL": {
+      "code": "CTOL",
+      "number": 102,
+      "name": "Collision With Obstacle(s) During Take-Off and Landing",
+      "full_name": "Collision with obstacle(s), during take-off or landing whilst airborne",
+      "definition": "Collision with obstacle(s), during take-off or landing whilst airborne.",
+      "usage_notes": [
+        "For all aircraft (excluding rotorcraft), to be used only in cases where the crew was aware of the true location of the obstacle, but its clearance from the aircraft flight path was inadequate.",
+        "Includes contact with obstacles such as vegetation, trees and walls, snow drifts, power cables, telegraph wires and antennae, offshore platforms, maritime vessels and structures, land structures and buildings.",
+        "Includes collisions during take-off to and landing from the hover (rotorcraft).",
+        "Includes water obstacles during take-off from water (waves, dead-heads, ships, swimmers).",
+        "Not to be used for occurrences classified under CFIT, LOC-I, or SCF-PP."
+      ],
+      "examples": [
+        "Aircraft striking trees at end of runway during takeoff",
+        "Wingtip clipping a wall during landing in crosswind",
+        "Helicopter rotor striking obstacle during landing from hover",
+        "Aircraft contacting power cables on approach",
+        "Seaplane striking waves during water takeoff",
+        "Aircraft contacting snow drift on runway edge during takeoff"
+      ],
+      "phase_of_flight": [
+        "takeoff",
+        "landing"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "ARC",
+        "SCF-NP",
+        "LOC-I"
+      ],
+      "co_coding_rules": [
+        "Do not use CTOL with CFIT, LOC-I, or SCF-PP.",
+        "If the rotor strikes the landing surface (not an obstacle), use ARC, not CTOL."
+      ],
+      "exclusions": [
+        "Obstacle encounters during cruise — use CFIT.",
+        "Loss of control leading to obstacle strike — use LOC-I.",
+        "Landing surface contact — use ARC.",
+        "Powerplant failure-related — use SCF-PP."
+      ],
+      "disambiguation": {
+        "vs_CFIT": "CTOL is during takeoff/landing phase; CFIT is during airborne phases (approach, cruise).",
+        "vs_ARC": "ARC is abnormal contact with the landing surface; CTOL is contact with an obstacle (tree, wall, wire) during takeoff/landing."
+      },
+      "labeling_keywords": [
+        "obstacle strike",
+        "tree strike",
+        "wire strike",
+        "wall strike",
+        "takeoff obstacle",
+        "landing obstacle",
+        "power cable",
+        "telegraph wire",
+        "antenna strike",
+        "hover obstacle",
+        "vegetation contact",
+        "structure contact",
+        "CTOL"
+      ]
+    },
+    "EVAC": {
+      "code": "EVAC",
+      "number": 4,
+      "name": "Evacuation",
+      "full_name": "Occurrence where persons are injured during an evacuation; or an unnecessary evacuation was performed; or evacuation equipment failed; or the evacuation contributed to the severity of the occurrence",
+      "definition": "Occurrence where either: (a) person(s) are injured during an evacuation; (b) an unnecessary evacuation was performed; (c) evacuation equipment failed to perform as required; or (d) the evacuation contributed to the severity of the occurrence.",
+      "usage_notes": [
+        "Includes cases where an injury was sustained during the evacuation through an emergency exit or main cabin door.",
+        "Includes cases where the evacuation itself is the accident (had there not been an evacuation, there would not have been an accident).",
+        "An unnecessary evacuation is one that was either erroneously commanded by the crew or uncommanded.",
+        "Only used for passenger carrying operations involving transport category aircraft.",
+        "Includes evacuation following a ditching or survivable crash landing in water provided one of the conditions above are met."
+      ],
+      "examples": [
+        "Passenger injured sliding down emergency evacuation slide",
+        "Unnecessary evacuation commanded after false fire warning",
+        "Emergency slide failed to deploy during evacuation",
+        "Passenger trampled during chaotic evacuation",
+        "Uncommanded evacuation by cabin crew causing injuries",
+        "Evacuation following water ditching with slide injuries"
+      ],
+      "phase_of_flight": [
+        "ground",
+        "post-landing",
+        "post-ditching"
+      ],
+      "aircraft_applicability": "transport category aircraft, passenger carrying only",
+      "related_codes": [
+        "CABIN",
+        "F-NI",
+        "SCF-NP"
+      ],
+      "co_coding_rules": [
+        "EVAC is usually coded alongside the primary event that triggered the evacuation (e.g., F-NI + EVAC).",
+        "If the evacuation equipment failed, also code SCF-NP."
+      ],
+      "exclusions": [
+        "Cargo-only operations are excluded.",
+        "Non-transport category aircraft are excluded."
+      ],
+      "disambiguation": {
+        "vs_CABIN": "CABIN covers in-cabin safety events; EVAC specifically covers the evacuation process and its outcomes."
+      },
+      "labeling_keywords": [
+        "evacuation",
+        "emergency slide",
+        "emergency exit",
+        "evacuate",
+        "evacuation injury",
+        "slide deployment",
+        "unnecessary evacuation",
+        "exit door",
+        "evacuation equipment failure",
+        "ditching evacuation",
+        "cabin crew evacuation command"
+      ]
+    },
+    "EXTL": {
+      "code": "EXTL",
+      "number": 101,
+      "name": "External Load Related Occurrences",
+      "full_name": "Occurrences during or as a result of external load or external cargo operations",
+      "definition": "Occurrences during or as a result of external load or external cargo operations.",
+      "usage_notes": [
+        "Includes cases where external load or the load lifting equipment used (long line, cable) contacts terrain, water surface or objects.",
+        "Includes cases where the load or, in the absence of a load, the load lifting equipment strikes or becomes entangled with the main rotor, tail rotor, or the helicopter fuselage.",
+        "Includes injuries to ground crew handling external loads as result of contact with/dropping/inadvertent release of external load.",
+        "Includes ground injuries to ground crew handling external loads due to the downwash effect or falling branches, trees, etc.",
+        "Includes external hoist, human external cargo, long lines.",
+        "If the preparation of the external load by ground crew played a role, also code RAMP.",
+        "Failures or malfunctions of the onboard external load handling lifting equipment or release systems should be coded under SCF-NP, as these are considered to be aircraft systems."
+      ],
+      "examples": [
+        "Sling load swinging into terrain during helicopter operation",
+        "Long line entangling with helicopter tail rotor",
+        "Ground crew injured by inadvertent release of external load",
+        "External load striking power line",
+        "Hoist cable entanglement with fuselage",
+        "Human external cargo injured during rescue hoist",
+        "Downwash-induced injury to ground crew"
+      ],
+      "phase_of_flight": [
+        "all phases during external load ops"
+      ],
+      "aircraft_applicability": "primarily rotorcraft; any aircraft conducting external load operations",
+      "related_codes": [
+        "RAMP",
+        "SCF-NP",
+        "LOC-I"
+      ],
+      "co_coding_rules": [
+        "If ground crew preparation played a role, also code RAMP.",
+        "If load lifting equipment (release mechanism) failed, also code SCF-NP.",
+        "If the external load caused loss of control, also code LOC-I."
+      ],
+      "exclusions": [
+        "Failures of onboard external load handling equipment are SCF-NP, not EXTL alone."
+      ],
+      "disambiguation": {
+        "vs_RAMP": "EXTL covers events during actual external load operations; RAMP covers general ground handling. If ground crew prep contributed, code both.",
+        "vs_SCF-NP": "EXTL covers operational events; SCF-NP covers the equipment failure component."
+      },
+      "labeling_keywords": [
+        "external load",
+        "sling load",
+        "long line",
+        "hoist",
+        "cargo sling",
+        "underslung",
+        "load release",
+        "load entanglement",
+        "rotor entanglement",
+        "human cargo",
+        "rescue hoist",
+        "downwash injury",
+        "external cargo",
+        "load contact"
+      ]
+    },
+    "F-NI": {
+      "code": "F-NI",
+      "number": 5,
+      "name": "Fire/Smoke (Non-Impact)",
+      "full_name": "Fire or smoke in or on the aircraft, in flight or on the ground, which is not the result of impact",
+      "definition": "Fire or smoke in or on the aircraft, in flight or on the ground, which is not the result of impact.",
+      "usage_notes": [
+        "Includes fire due to a combustive explosion from an accidental ignition source.",
+        "Includes fire and smoke from system/component failures/malfunctions in the cockpit, passenger cabin, or cargo area.",
+        "Non-combustive explosions such as tire burst and pressure bulkhead failures are coded under SCF-NP.",
+        "Fire/Smoke resulting from an accident impact is coded under F-POST."
+      ],
+      "examples": [
+        "Engine fire in flight not resulting from impact",
+        "Cockpit smoke from avionics short circuit",
+        "Cargo compartment fire in flight",
+        "Wheel well fire after landing",
+        "APU fire on ground",
+        "Battery fire (e.g., lithium battery in cabin or cargo)",
+        "In-flight cabin smoke of undetermined origin"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "F-POST",
+        "SCF-NP",
+        "SCF-PP",
+        "EVAC"
+      ],
+      "co_coding_rules": [
+        "F-NI and F-POST are mutually exclusive — do not use both for the same fire.",
+        "If fire is caused by a powerplant failure, also code SCF-PP.",
+        "If fire is caused by a non-powerplant component failure, also code SCF-NP.",
+        "If fire leads to an evacuation, also code EVAC."
+      ],
+      "exclusions": [
+        "Post-impact fire — use F-POST.",
+        "Tire burst (non-combustive) — use SCF-NP.",
+        "Pressure bulkhead failure (non-combustive) — use SCF-NP."
+      ],
+      "disambiguation": {
+        "vs_F-POST": "F-NI = fire not caused by impact. F-POST = fire caused by impact. Mutually exclusive.",
+        "vs_SCF-NP": "F-NI covers the fire/smoke event; SCF-NP covers the equipment failure that caused it. Both can be coded together."
+      },
+      "labeling_keywords": [
+        "fire",
+        "smoke",
+        "in-flight fire",
+        "engine fire",
+        "cabin smoke",
+        "cargo fire",
+        "APU fire",
+        "battery fire",
+        "avionics smoke",
+        "cockpit smoke",
+        "wheel fire",
+        "non-impact fire",
+        "combustion",
+        "ignition",
+        "F-NI",
+        "fire warning"
+      ]
+    },
+    "F-POST": {
+      "code": "F-POST",
+      "number": 6,
+      "name": "Fire/Smoke (Post-Impact)",
+      "full_name": "Fire/Smoke resulting from impact",
+      "definition": "Fire/Smoke resulting from impact.",
+      "usage_notes": [
+        "This category is only used for occurrences where post-impact fire was a factor in the outcome.",
+        "This category is only used in conjunction with another category. For example: a system/component failure that also results in a post-impact fire will be coded as SCF-PP and F-POST or SCF-NP and F-POST."
+      ],
+      "examples": [
+        "Post-crash fire following runway excursion",
+        "Fire following controlled flight into terrain",
+        "Post-impact fuel fire following gear collapse",
+        "Fire following mid-air collision wreckage impact"
+      ],
+      "phase_of_flight": [
+        "post-impact"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "CFIT",
+        "LOC-I",
+        "LOC-G",
+        "RE",
+        "SCF-PP",
+        "SCF-NP"
+      ],
+      "co_coding_rules": [
+        "F-POST is NEVER used alone — always coded with the primary occurrence category that led to the impact.",
+        "F-POST and F-NI are mutually exclusive.",
+        "Always code the primary event (e.g., CFIT, LOC-I, RE) alongside F-POST."
+      ],
+      "exclusions": [
+        "Fire not resulting from impact — use F-NI.",
+        "Do not use F-POST as a standalone code."
+      ],
+      "disambiguation": {
+        "vs_F-NI": "F-POST = fire caused by an impact. F-NI = fire not caused by impact. Mutually exclusive."
+      },
+      "labeling_keywords": [
+        "post-impact fire",
+        "post-crash fire",
+        "fire after crash",
+        "impact fire",
+        "fuel fire after collision",
+        "wreckage fire",
+        "F-POST"
+      ]
+    },
+    "FUEL": {
+      "code": "FUEL",
+      "number": 7,
+      "name": "Fuel Related",
+      "full_name": "Fuel related — powerplant power reduction or loss due to fuel exhaustion, starvation/mismanagement, contamination, wrong fuel, or carburetor/induction icing",
+      "definition": "One or more powerplants experienced reduced or no power output due to fuel exhaustion, fuel starvation/mismanagement, fuel contamination/wrong fuel, or carburetor and/or induction icing.",
+      "usage_notes": [
+        "Fuel exhaustion: No usable fuel remains on the aircraft.",
+        "Fuel starvation/mismanagement: Usable fuel remains on the aircraft, but it is not available to the engines (e.g., wrong tank selected).",
+        "Fuel contamination: Any foreign substance (water, oil, ice, dirt, sand, bugs) in the correct type of fuel for the given powerplant(s).",
+        "Wrong fuel: Fuel supplied to the powerplant(s) is incorrect (e.g., Jet A into a piston powerplant, 80 octane into a powerplant requiring 100 octane).",
+        "Includes cockpit crew or ground crew-induced fuel-related problems that are not the result of mechanical failures. Interruptions of the fuel supply caused by mechanical failures are coded as SCF-NP or SCF-PP.",
+        "Also used when the wrong fuel causes a powerplant failure (e.g., through detonation). In this case code as FUEL, not SCF-PP.",
+        "Includes cases where there was a high risk of fuel exhaustion but no actual loss of power."
+      ],
+      "examples": [
+        "Engine failure due to fuel exhaustion (ran out of fuel)",
+        "Engine flameout due to fuel starvation (wrong tank selected)",
+        "Engine power loss due to water-contaminated fuel",
+        "Engine damage from wrong fuel (Jet A in piston engine)",
+        "Carburetor icing causing power loss",
+        "Induction icing reducing engine performance",
+        "Declared emergency for low fuel state (high risk of exhaustion)"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "SCF-PP",
+        "LOC-I",
+        "LOC-G"
+      ],
+      "co_coding_rules": [
+        "FUEL takes priority over SCF-PP for fuel-related powerplant failures — do not code SCF-PP for fuel-origin engine failures.",
+        "Carburetor and induction icing is FUEL, not ICE.",
+        "If fuel issue leads to loss of control, also code LOC-I or LOC-G as appropriate."
+      ],
+      "exclusions": [
+        "Mechanical fuel system failures (fuel pump, fuel line) — use SCF-NP or SCF-PP.",
+        "Carburetor/induction icing — code as FUEL not ICE."
+      ],
+      "disambiguation": {
+        "vs_SCF-PP": "FUEL covers fuel management/quality issues causing engine problems. SCF-PP covers mechanical powerplant failures. Wrong fuel causing engine failure = FUEL, not SCF-PP.",
+        "vs_ICE": "Carburetor and induction icing = FUEL (not ICE). Airframe/sensor icing = ICE."
+      },
+      "labeling_keywords": [
+        "fuel exhaustion",
+        "ran out of fuel",
+        "fuel starvation",
+        "fuel mismanagement",
+        "wrong tank",
+        "fuel contamination",
+        "water in fuel",
+        "wrong fuel",
+        "misfuelling",
+        "carburetor icing",
+        "induction icing",
+        "low fuel",
+        "fuel emergency",
+        "flameout fuel",
+        "fuel depletion",
+        "FUEL"
+      ]
+    },
+    "GCOL": {
+      "code": "GCOL",
+      "number": 9,
+      "name": "Ground Collision",
+      "full_name": "Collision while taxiing to or from a runway in use",
+      "definition": "Collision while taxiing to or from a runway in use.",
+      "usage_notes": [
+        "Includes collisions with an aircraft, person, ground vehicle, obstacle, building, structure, etc. while on a surface other than the runway used for landing or intended for takeoff.",
+        "Ground collisions resulting from events categorized under RI, WILD, or RAMP are excluded from this category.",
+        "Taxiing includes ground and air taxiing for rotorcraft on designated taxiways."
+      ],
+      "examples": [
+        "Aircraft colliding with another aircraft while taxiing",
+        "Aircraft striking a ground vehicle on taxiway",
+        "Aircraft hitting terminal building during taxi",
+        "Wing tip collision with obstacle on apron during taxi",
+        "Rotorcraft air-taxiing into obstacle"
+      ],
+      "phase_of_flight": [
+        "taxi",
+        "ground movement"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "RI",
+        "RAMP",
+        "WILD",
+        "LOC-G"
+      ],
+      "co_coding_rules": [
+        "If the ground collision results from a runway incursion, use RI not GCOL.",
+        "If the collision occurs during ground handling (not aircraft self-powered movement), use RAMP.",
+        "Powerback collisions are RAMP."
+      ],
+      "exclusions": [
+        "Collisions resulting from RI events — use RI.",
+        "Collisions resulting from WILD encounters — use WILD.",
+        "Collisions during ground handling (pushback, towing, servicing) — use RAMP.",
+        "Collisions on the active runway during takeoff/landing — not GCOL."
+      ],
+      "disambiguation": {
+        "vs_RAMP": "GCOL = aircraft moving under its own power (taxiing). RAMP = aircraft during ground handling (pushback, towing, servicing).",
+        "vs_RI": "RI = incursion onto protected runway area. GCOL = collision on taxiway/apron away from runway.",
+        "vs_RE": "RE = leaving the runway surface. GCOL = colliding with something while on ground movement areas."
+      },
+      "labeling_keywords": [
+        "ground collision",
+        "taxi collision",
+        "taxiway collision",
+        "aircraft collision ground",
+        "wingtip collision",
+        "taxiing collision",
+        "apron collision",
+        "ground vehicle collision",
+        "taxiing aircraft hit",
+        "ground movement collision"
+      ]
+    },
+    "GTOW": {
+      "code": "GTOW",
+      "number": 104,
+      "name": "Glider Towing Related Events",
+      "full_name": "Premature release, inadvertent release or non-release during towing, entangling with towing cable, loss of control, or impact into towing aircraft or winch",
+      "definition": "Premature release, inadvertent release or non-release during towing, entangling with towing cable, loss of control, or impact into towing aircraft/winch.",
+      "usage_notes": [
+        "Applicable both to aircraft under tow by winch or by another aircraft, and to aircraft executing the towing.",
+        "To be used in events only after reaching airborne phase.",
+        "Includes loss of control because of entering the towing aircraft's wake turbulence.",
+        "Includes events where airspeed is out of limits during tow."
+      ],
+      "examples": [
+        "Premature tow rope release causing glider to land short",
+        "Inadvertent release of glider during winch launch",
+        "Glider tow rope failure to release causing collision with tug",
+        "Glider entering tow aircraft wake turbulence causing loss of control",
+        "Tow rope entanglement with glider control surface",
+        "Winch cable wrap on glider"
+      ],
+      "phase_of_flight": [
+        "takeoff (after airborne)",
+        "climb",
+        "tow phase"
+      ],
+      "aircraft_applicability": "gliders, sailplanes, motor gliders; tow aircraft and winch operations",
+      "related_codes": [
+        "ADRM",
+        "LOC-I",
+        "TURB"
+      ],
+      "co_coding_rules": [
+        "GTOW only applies from the airborne phase onward — ground events are ADRM (winch failure on ground).",
+        "If loss of control results from GTOW, also code LOC-I.",
+        "If wake turbulence causes loss of control during tow, code both GTOW and TURB."
+      ],
+      "exclusions": [
+        "Ground-based winch equipment failures — use ADRM.",
+        "Events before becoming airborne."
+      ],
+      "disambiguation": {
+        "vs_ADRM": "GTOW = airborne tow events. ADRM = ground-based winch equipment failure."
+      },
+      "labeling_keywords": [
+        "glider tow",
+        "tow rope",
+        "winch launch",
+        "glider release",
+        "tow cable",
+        "tow aircraft",
+        "inadvertent release",
+        "premature release",
+        "non-release",
+        "tow entanglement",
+        "glider towing",
+        "winch cable"
+      ]
+    },
+    "ICE": {
+      "code": "ICE",
+      "number": 10,
+      "name": "Icing",
+      "full_name": "Accumulation of snow, ice, freezing rain, or frost on aircraft surfaces that adversely affects aircraft control or performance",
+      "definition": "Accumulation of snow, ice, freezing rain, or frost on aircraft surfaces that adversely affects aircraft control or performance.",
+      "usage_notes": [
+        "Includes accumulations that occur inflight or on the ground (i.e., deicing-related).",
+        "Carburetor and induction icing events are coded in the FUEL category, not ICE.",
+        "Windscreen icing which restricts visibility is also covered here.",
+        "Includes ice accumulation on sensors, antennae, and other external surfaces.",
+        "Includes ice accumulation on external surfaces including those directly in front of engine intakes."
+      ],
+      "examples": [
+        "Ice accumulation on wings reducing lift",
+        "Frost not removed before takeoff causing reduced performance",
+        "Freezing rain accumulation on leading edges",
+        "Pitot tube icing causing airspeed indication failure",
+        "Windscreen icing reducing forward visibility",
+        "Ice accumulation on antenna causing communication failure",
+        "Deicing fluid failure to prevent ice re-accumulation"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "LOC-I",
+        "SCF-NP",
+        "FUEL",
+        "WSTRW"
+      ],
+      "co_coding_rules": [
+        "If icing causes loss of control, also code LOC-I.",
+        "Carburetor/induction icing is FUEL, not ICE.",
+        "If icing causes sensor/system failure, also code SCF-NP."
+      ],
+      "exclusions": [
+        "Carburetor icing — use FUEL.",
+        "Induction system icing — use FUEL."
+      ],
+      "disambiguation": {
+        "vs_FUEL": "ICE = structural/surface icing. FUEL = carburetor or induction icing affecting engine.",
+        "vs_WSTRW": "WSTRW covers thunderstorm/windshear encounters; ICE covers structural icing accumulation. Hail is WSTRW. Freezing rain on surfaces is ICE."
+      },
+      "labeling_keywords": [
+        "icing",
+        "ice accumulation",
+        "frost",
+        "freezing rain",
+        "airframe ice",
+        "wing icing",
+        "deicing",
+        "anti-icing",
+        "pitot icing",
+        "sensor icing",
+        "windscreen ice",
+        "structural ice",
+        "in-flight icing",
+        "ground icing",
+        "ice contamination"
+      ]
+    },
+    "LALT": {
+      "code": "LALT",
+      "number": 11,
+      "name": "Low Altitude Operations",
+      "full_name": "Collision or near collision with obstacles/objects/terrain while intentionally operating near the surface (excludes takeoff or landing phases)",
+      "definition": "Collision or near collision with obstacles/objects/terrain while intentionally operating near the surface (excluding takeoff or landing phases).",
+      "usage_notes": [
+        "'Terrain' includes: water, vegetation, rocks, and other natural elements on or growing out of the earth.",
+        "Includes ostentatious display, maneuvering at low height, aerobatics, sightseeing, demonstration flights, aerial inspection, avalanche mitigation, human hoist or human cargo sling, search and rescue operations, aerial application (crop dusting), intentional helicopter operations close to obstacles during aerial work, and scud running.",
+        "Also includes intentional maneuvering in close proximity to cliffs, mountains, into box canyons, and similar flights where the aircraft aerodynamic capability is not sufficient to avoid impact.",
+        "If there is a loss of control during low altitude operations, code both LOC-I and LALT.",
+        "Excludes rotorcraft air taxi phase of flight.",
+        "Includes maneuvering at low height while searching for an off-aerodrome landing location.",
+        "Do NOT use LALT in conjunction with CFIT."
+      ],
+      "examples": [
+        "Crop duster striking wire during aerial application",
+        "Aerobatic aircraft impacting terrain during low show",
+        "Search and rescue helicopter striking cliff face",
+        "Aerial survey aircraft near miss with terrain",
+        "Scud running VFR pilot striking hillside",
+        "Helicopter aerial work contact with obstacle",
+        "Low-level flight into box canyon with insufficient clearance"
+      ],
+      "phase_of_flight": [
+        "low-level flight, excluding takeoff and landing"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "LOC-I",
+        "CFIT",
+        "UIMC"
+      ],
+      "co_coding_rules": [
+        "If loss of control occurs during LALT, also code LOC-I.",
+        "Do NOT code LALT and CFIT together."
+      ],
+      "exclusions": [
+        "Takeoff and landing phases — use CTOL or ARC.",
+        "Unintentional low-altitude terrain encounter — use CFIT.",
+        "Rotorcraft air taxi."
+      ],
+      "disambiguation": {
+        "vs_CFIT": "LALT = intentional low-level operation. CFIT = unintentional terrain encounter. Mutually exclusive.",
+        "vs_CTOL": "CTOL = takeoff/landing phase obstacle contact. LALT = intentional low-level flight (not takeoff/landing)."
+      },
+      "labeling_keywords": [
+        "low altitude",
+        "low level flight",
+        "crop dusting",
+        "aerial work",
+        "scud running",
+        "aerobatics",
+        "box canyon",
+        "SAR low level",
+        "wire strike low level",
+        "terrain clearance",
+        "low flying",
+        "agricultural flight",
+        "demonstration flight",
+        "aerial inspection"
+      ]
+    },
+    "LOC-G": {
+      "code": "LOC-G",
+      "number": 12,
+      "name": "Loss of Control – Ground",
+      "full_name": "Loss of aircraft control while the aircraft is on the ground",
+      "definition": "Loss of aircraft control while the aircraft is on the ground.",
+      "usage_notes": [
+        "Used only for non-airborne phases of flight (ground/surface operations).",
+        "The loss of control may result from a contaminated runway or taxiway (rain, snow, ice, slush).",
+        "The loss of control during ground operations can occur as the result of other occurrence categories. For example, LOC-G may result from SCF-PP, SCF-NP, or from evasive action taken during RI or WILD. For these occurrences, code both categories (e.g., LOC-G and SCF-PP, LOC-G and RI).",
+        "Do not use when a mechanical failure rendered the aircraft uncontrollable — use SCF-NP or SCF-PP only in that case.",
+        "Rotorcraft losses of control during sloping ground or moving helideck operations, dynamic rollover and ground resonance events are also included."
+      ],
+      "examples": [
+        "Aircraft veering off runway on landing due to wet surface",
+        "Loss of directional control on icy taxiway",
+        "Dynamic rollover during helicopter ground operation",
+        "Ground resonance event causing helicopter loss of control",
+        "Aircraft sliding off runway in crosswind due to slush",
+        "Brake failure causing loss of directional control on landing roll"
+      ],
+      "phase_of_flight": [
+        "ground",
+        "taxi",
+        "landing roll",
+        "takeoff roll"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "SCF-PP",
+        "SCF-NP",
+        "RE",
+        "RI",
+        "WILD",
+        "ICE"
+      ],
+      "co_coding_rules": [
+        "If LOC-G results from a system failure that did NOT render aircraft fully uncontrollable, code both LOC-G and SCF-NP or SCF-PP.",
+        "If system failure fully rendered aircraft uncontrollable, code only SCF-NP or SCF-PP.",
+        "If LOC-G results in a runway excursion, also code RE.",
+        "If triggered by RI evasion, also code RI."
+      ],
+      "exclusions": [
+        "Airborne phase loss of control — use LOC-I.",
+        "If mechanical failure made aircraft fully uncontrollable — use SCF only."
+      ],
+      "disambiguation": {
+        "vs_LOC-I": "LOC-G = ground phase only. LOC-I = airborne phase only.",
+        "vs_RE": "RE = leaving the runway. LOC-G = the loss of control event. They frequently occur together.",
+        "vs_SCF": "If failure fully rendered aircraft uncontrollable, use SCF alone. If failure contributed to but did not fully cause loss of control, code both."
+      },
+      "labeling_keywords": [
+        "loss of control ground",
+        "runway excursion",
+        "ground control loss",
+        "directional control",
+        "icy runway",
+        "wet runway",
+        "slush",
+        "crosswind landing loss of control",
+        "dynamic rollover",
+        "ground resonance",
+        "skid off runway",
+        "veering off"
+      ]
+    },
+    "LOC-I": {
+      "code": "LOC-I",
+      "number": 13,
+      "name": "Loss of Control – Inflight",
+      "full_name": "Loss of aircraft control while airborne, or deviation from intended flightpath inflight",
+      "definition": "Loss of aircraft control while or deviation from intended flightpath inflight. Loss of control inflight is an extreme manifestation of a deviation from intended flightpath.",
+      "usage_notes": [
+        "Used only for airborne phases of flight in which aircraft control was lost.",
+        "Loss of control can occur during either IMC or VMC.",
+        "The loss of control during flight may occur as a result of a deliberate maneuver (e.g., stall/spin practice).",
+        "Occurrences involving configuring the aircraft (flaps, slats, onboard systems) are included, as well as rotorcraft retreating blade stall.",
+        "Stalls are considered loss of control and are included here.",
+        "Rotorcraft occurrences involving power settling (vortex ring state), or settling with power to ground contact are coded here and as ARC if during normal landing or takeoff.",
+        "Rotorcraft external load operations involving loss of control related to the external load should be coded as both LOC-I and EXTL.",
+        "Includes rotorcraft 'Loss of Tail Rotor Effectiveness' (LTE).",
+        "Includes loss of control during practice or emergency autorotation.",
+        "Includes pilot-induced oscillations (PIO).",
+        "For unmanned aircraft: includes hazardous outcomes involving deviation from intended flightpath associated with anticipated or unanticipated loss of datalink. If loss of datalink is the direct result of a SCF, code as SCF-NP only.",
+        "For icing-related events which are also loss of control, code both LOC-I and ICE.",
+        "If loss of control is the direct result of a system/component failure that rendered aircraft uncontrollable, code only SCF-NP or SCF-PP. If the failure contributed to but did not fully cause LOC, code both."
+      ],
+      "examples": [
+        "Aerodynamic stall during approach",
+        "Spin entry during practice maneuver",
+        "Loss of control in IMC (spatial disorientation)",
+        "Rotorcraft vortex ring state on descent",
+        "Loss of tail rotor effectiveness (LTE)",
+        "Pilot-induced oscillation on approach",
+        "Retreating blade stall at high speed",
+        "Autopilot disconnect causing upset",
+        "Icing-induced stall",
+        "Loss of control during autorotation practice"
+      ],
+      "phase_of_flight": [
+        "all airborne phases"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "AMAN",
+        "ICE",
+        "TURB",
+        "WSTRW",
+        "SCF-NP",
+        "SCF-PP",
+        "CFIT",
+        "EXTL",
+        "LALT",
+        "ARC"
+      ],
+      "co_coding_rules": [
+        "Do NOT use LOC-I if the aircraft was flown under control into terrain — use CFIT.",
+        "If icing caused LOC-I, also code ICE.",
+        "If system failure contributed (but did not fully cause) LOC-I, code both LOC-I and SCF-NP or SCF-PP.",
+        "If system failure fully rendered aircraft uncontrollable, code only SCF-NP or SCF-PP.",
+        "If AMAN led to LOC-I, code both.",
+        "For rotorcraft vortex ring state on normal landing, code both LOC-I and ARC.",
+        "For external load-related LOC, code both LOC-I and EXTL."
+      ],
+      "exclusions": [
+        "Ground phase loss of control — use LOC-G.",
+        "Controlled flight into terrain — use CFIT (aircraft under control).",
+        "If fully caused by uncontrollable mechanical failure — use SCF only."
+      ],
+      "disambiguation": {
+        "vs_CFIT": "LOC-I = control is lost. CFIT = aircraft is under control but hits terrain. Mutually exclusive.",
+        "vs_LOC-G": "LOC-I = airborne. LOC-G = ground phase. Mutually exclusive.",
+        "vs_SCF": "LOC-I + SCF = failure contributed but aircraft was not rendered fully uncontrollable. SCF alone = failure made aircraft uncontrollable."
+      },
+      "labeling_keywords": [
+        "loss of control inflight",
+        "stall",
+        "spin",
+        "upset",
+        "spatial disorientation",
+        "vortex ring state",
+        "tail rotor effectiveness",
+        "LTE",
+        "PIO",
+        "pilot oscillation",
+        "retreating blade stall",
+        "LOC-I",
+        "autorotation loss of control",
+        "aerodynamic stall",
+        "inflight upset",
+        "loss of control airborne"
+      ]
+    },
+    "LOLI": {
+      "code": "LOLI",
+      "number": 103,
+      "name": "Loss of Lifting Conditions En-Route",
+      "full_name": "Landing en-route due to loss of lifting conditions",
+      "definition": "Landing en-route due to loss of lifting conditions.",
+      "usage_notes": [
+        "Applicable only to aircraft that rely on static lift to maintain or increase flight altitude: sailplanes, gliders, hang gliders, paragliders, balloons, and airships.",
+        "All static lift forms to be considered, including atmospheric lift (Orographic, Thermal, Mountain Wave, Convergence Zone) and buoyancy lift (lighter-than-air gas, hot air).",
+        "Also include motorglider and paramotor aircraft if operating under static atmospheric lift conditions and the engine could not be started.",
+        "If the aircraft was flying intentionally at low height above terrain, use LALT instead (typical in glider competition flying)."
+      ],
+      "examples": [
+        "Glider forced to land in field after losing thermals",
+        "Balloon forced to land due to loss of buoyancy",
+        "Paraglider landing off-field after losing ridge lift",
+        "Motorglider landing after engine failure and loss of lift conditions",
+        "Hang glider off-field landing due to unexpected sink"
+      ],
+      "phase_of_flight": [
+        "en-route",
+        "soaring phases"
+      ],
+      "aircraft_applicability": "gliders, sailplanes, hang gliders, paragliders, balloons, airships, motorgliders",
+      "related_codes": [
+        "LALT",
+        "FUEL"
+      ],
+      "co_coding_rules": [
+        "If aircraft was at low altitude intentionally, use LALT instead.",
+        "For motorgliders where engine failure is also a factor, also code FUEL or SCF-PP."
+      ],
+      "exclusions": [
+        "Intentional low altitude maneuvering in competitions — use LALT."
+      ],
+      "disambiguation": {
+        "vs_LALT": "LOLI = aircraft forced to land due to loss of atmospheric/buoyancy lift. LALT = intentional low-level flying close to terrain."
+      },
+      "labeling_keywords": [
+        "glider landing",
+        "thermal loss",
+        "off-field landing",
+        "balloon landing",
+        "buoyancy loss",
+        "ridge lift loss",
+        "soaring",
+        "sailplane off-field",
+        "paraglider landing",
+        "loss of lift",
+        "LOLI",
+        "hang glider landing",
+        "lift conditions"
+      ]
+    },
+    "MAC": {
+      "code": "MAC",
+      "number": 14,
+      "name": "Airprox/ACAS Alert/Loss of Separation/(Near) Mid-Air Collision",
+      "full_name": "Airprox, ACAS alerts, loss of separation as well as near collisions or collisions between aircraft in flight",
+      "definition": "Airprox, ACAS alerts, loss of separation as well as near collisions or collisions between aircraft in flight.",
+      "usage_notes": [
+        "Includes all collisions between aircraft while both aircraft are airborne.",
+        "Both air traffic control and cockpit crew separation-related occurrences are included.",
+        "To be used for AIRPROX reports.",
+        "Genuine TCAS alerts are included here."
+      ],
+      "examples": [
+        "Mid-air collision between two aircraft",
+        "Near miss (airprox) with insufficient separation",
+        "TCAS resolution advisory (RA) due to conflicting traffic",
+        "Loss of ATC separation standard between two aircraft",
+        "Near collision during instrument approach"
+      ],
+      "phase_of_flight": [
+        "all airborne phases"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "ATM",
+        "AMAN"
+      ],
+      "co_coding_rules": [
+        "If ATM failure contributed to MAC, also code ATM.",
+        "If crew took abrupt avoidance maneuver, also code AMAN.",
+        "Both aircraft involved in an airprox should ideally each have a report coded MAC."
+      ],
+      "exclusions": [
+        "Ground collisions between aircraft — use GCOL.",
+        "Collisions between aircraft and objects (not aircraft) — use CFIT or CTOL."
+      ],
+      "disambiguation": {
+        "vs_GCOL": "MAC = both aircraft airborne. GCOL = ground movement collision.",
+        "vs_ATM": "ATM = contributing ATC/CNS factor. MAC = the separation/collision event. Often coded together."
+      },
+      "labeling_keywords": [
+        "mid-air collision",
+        "airprox",
+        "TCAS",
+        "ACAS",
+        "resolution advisory",
+        "RA",
+        "near miss",
+        "loss of separation",
+        "conflicting traffic",
+        "MAC",
+        "near collision",
+        "separation infringement",
+        "traffic alert",
+        "TCAS RA"
+      ]
+    },
+    "RAMP": {
+      "code": "RAMP",
+      "number": 8,
+      "name": "Ground Handling",
+      "full_name": "Occurrences during or as a result of ground handling operations",
+      "definition": "Occurrences during or as a result of ground handling operations.",
+      "usage_notes": [
+        "Includes collisions that occur while servicing, boarding, loading, and deplaning the aircraft, also during boarding and disembarking while helicopter is hovering.",
+        "Includes injuries to people from propeller/main rotor/tail rotor/fan blade strikes.",
+        "Includes pushback/powerback/towing events.",
+        "Includes jet blast and prop/rotor downwash ground handling occurrences.",
+        "Includes aircraft external preflight configuration errors (e.g., improper loading, improperly secured doors and latches) that lead to subsequent events.",
+        "Includes all parking areas (ramp, gate, tiedowns).",
+        "Except for powerback events, if a collision occurs while the aircraft is moving under its own power in the gate, ramp, or tiedown area, code as GCOL.",
+        "Includes operations at aerodromes, heliports, helidecks, and unprepared operating sites.",
+        "If external loads are involved, also code EXTL."
+      ],
+      "examples": [
+        "Ground crew struck by propeller during aircraft startup",
+        "Aircraft damaged during pushback from gate",
+        "Improper loading causing weight and balance exceedance",
+        "Jet blast injuring ground crew",
+        "Door improperly latched causing in-flight door opening",
+        "Rotor downwash knocking down ground crew",
+        "Baggage loader striking aircraft fuselage",
+        "Towing tug collision with aircraft"
+      ],
+      "phase_of_flight": [
+        "ground handling",
+        "pre-flight",
+        "post-flight"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "GCOL",
+        "EXTL",
+        "ADRM"
+      ],
+      "co_coding_rules": [
+        "If the ground handling event involves external loads, also code EXTL.",
+        "If aircraft moves under its own power and collides (not powerback), use GCOL instead."
+      ],
+      "exclusions": [
+        "Self-powered aircraft collisions (except powerback) — use GCOL."
+      ],
+      "disambiguation": {
+        "vs_GCOL": "RAMP = aircraft not under its own power (being handled, towed, pushed). GCOL = aircraft taxiing under its own power.",
+        "vs_EXTL": "RAMP = general ground handling. EXTL = specifically external load operations. Code both if applicable."
+      },
+      "labeling_keywords": [
+        "ground handling",
+        "ramp incident",
+        "pushback",
+        "towing",
+        "jet blast",
+        "propeller strike",
+        "rotor strike",
+        "ground crew injury",
+        "loading",
+        "baggage",
+        "fuelling incident",
+        "improper loading",
+        "door latch",
+        "powerback",
+        "gate collision",
+        "ramp collision"
+      ]
+    },
+    "RE": {
+      "code": "RE",
+      "number": 15,
+      "name": "Runway Excursion",
+      "full_name": "A veer off or overrun off the runway surface",
+      "definition": "A veer off or overrun off the runway surface.",
+      "usage_notes": [
+        "Only applicable during either the takeoff or landing phase.",
+        "The excursion may be intentional or unintentional. For example, the deliberate veer off to avoid a collision brought about by a Runway Incursion. In this case, code both RE and RI.",
+        "Use RE in all cases where the aircraft left the runway/helipad/helideck regardless of whether the excursion was the consequence of another event or not."
+      ],
+      "examples": [
+        "Aircraft overrunning end of runway on landing",
+        "Aircraft veering off runway side during takeoff roll",
+        "Landing overrun into runway end safety area (RESA)",
+        "Rejected takeoff overrun",
+        "Deliberate veer off runway to avoid runway incursion"
+      ],
+      "phase_of_flight": [
+        "takeoff",
+        "landing"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "LOC-G",
+        "RI",
+        "SCF-NP",
+        "SCF-PP",
+        "ICE"
+      ],
+      "co_coding_rules": [
+        "Always code RE when aircraft leaves runway, regardless of cause.",
+        "If RE results from a RI evasion, code both RE and RI.",
+        "If RE involves loss of directional control, also code LOC-G.",
+        "If system failure contributed, also code SCF-NP or SCF-PP."
+      ],
+      "exclusions": [
+        "Only for takeoff and landing phases — not taxi.",
+        "Intentional off-runway landing (emergency) may or may not be RE depending on context."
+      ],
+      "disambiguation": {
+        "vs_USOS": "RE = aircraft leaves the runway surface (veer-off or overrun). USOS = aircraft lands off the runway (undershoot/overshoot touchdown).",
+        "vs_LOC-G": "LOC-G is the control loss event; RE is leaving the runway. They often co-occur."
+      },
+      "labeling_keywords": [
+        "runway excursion",
+        "overrun",
+        "veer off",
+        "runway departure",
+        "off runway",
+        "landing overrun",
+        "takeoff overrun",
+        "rejected takeoff overrun",
+        "RESA",
+        "runway end",
+        "off centerline",
+        "excursion"
+      ]
+    },
+    "RI": {
+      "code": "RI",
+      "number": 28,
+      "name": "Runway Incursion – Vehicle, Aircraft or Person",
+      "full_name": "Any occurrence at an aerodrome involving the incorrect presence of an aircraft, vehicle or person on the protected area of a surface designated for the landing and take-off of aircraft",
+      "definition": "Any occurrence at an aerodrome involving the incorrect presence of an aircraft, vehicle or person on the protected area of a surface designated for the landing and take-off of aircraft.",
+      "usage_notes": [
+        "From PANS-ATM (ICAO DOC 4444), first included April 2004.",
+        "Excludes unprepared/natural landing sites.",
+        "Excludes occurrences involving animals or birds on the runway — code as WILD or BIRD.",
+        "Previously described as RI-VAP."
+      ],
+      "examples": [
+        "Aircraft entering active runway without clearance",
+        "Ground vehicle crossing active runway without clearance",
+        "Pedestrian/airport worker on active runway",
+        "Aircraft holding short of runway crossing the hold-short line",
+        "Aircraft landing on occupied runway"
+      ],
+      "phase_of_flight": [
+        "ground",
+        "landing",
+        "takeoff"
+      ],
+      "aircraft_applicability": "all; may not involve aircraft",
+      "related_codes": [
+        "RE",
+        "LOC-G",
+        "GCOL",
+        "ATM",
+        "WILD",
+        "BIRD"
+      ],
+      "co_coding_rules": [
+        "If RI results in a runway excursion during avoidance, also code RE.",
+        "If ATM failure contributed, also code ATM.",
+        "Animals/birds on runway are WILD or BIRD, not RI."
+      ],
+      "exclusions": [
+        "Unprepared/natural landing sites.",
+        "Animals and birds — use WILD or BIRD."
+      ],
+      "disambiguation": {
+        "vs_GCOL": "RI = incursion onto the protected runway area. GCOL = collision during taxiing on non-runway surfaces.",
+        "vs_WILD": "RI = vehicle/aircraft/person incursion. WILD = wildlife on runway.",
+        "vs_RI-O": "RI (previously RI-VAP) is the current standard code per ICAO; RI-O and RI-VA are legacy subcategories."
+      },
+      "labeling_keywords": [
+        "runway incursion",
+        "runway crossing",
+        "active runway",
+        "without clearance",
+        "hold short",
+        "runway occupied",
+        "vehicle on runway",
+        "aircraft on runway",
+        "person on runway",
+        "incursion",
+        "RI",
+        "runway penetration"
+      ]
+    },
+    "RI-O": {
+      "code": "RI-O",
+      "number": 16,
+      "name": "Runway Incursion – Other (Legacy)",
+      "full_name": "Collision with, risk of collision, or evasive action taken by an aircraft to avoid a person or animal on a runway in use (legacy subcategory)",
+      "definition": "Collision with, risk of collision, or evasive action taken by an aircraft to avoid a person or animal on a runway in use.",
+      "usage_notes": [
+        "Legacy subcategory — current standard uses RI (code 28) per ICAO ANC decision.",
+        "Includes encounters with wildlife (other than birdstrikes) on a runway in use.",
+        "Includes instances where evasive action is taken by the cockpit crew that leads to a collision off the runway or consequences other than a collision (e.g., gear collapsing).",
+        "Runway incursions may occur at controlled or uncontrolled airports.",
+        "Note: Changed as result of ICAO ANC decision to RI-A (removing person). Superseded by RI."
+      ],
+      "examples": [
+        "Evasive action to avoid person on runway",
+        "Animal on active runway requiring go-around"
+      ],
+      "phase_of_flight": [
+        "takeoff",
+        "landing",
+        "ground"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "RI",
+        "WILD",
+        "RE",
+        "LOC-G"
+      ],
+      "co_coding_rules": [
+        "Prefer current code RI for new reports. RI-O retained for legacy data compatibility."
+      ],
+      "exclusions": [],
+      "disambiguation": {
+        "vs_RI": "RI-O is a legacy subcategory; RI is the current ICAO standard code."
+      },
+      "labeling_keywords": [
+        "runway incursion other",
+        "person on runway",
+        "animal on runway",
+        "evasive action runway",
+        "RI-O",
+        "legacy runway incursion"
+      ]
+    },
+    "RI-VA": {
+      "code": "RI-VA",
+      "number": 17,
+      "name": "Runway Incursion – Vehicle or Aircraft (Legacy)",
+      "full_name": "Collision with, risk of collision, or evasive action taken by an aircraft to avoid a vehicle or other aircraft on a runway in use (legacy subcategory)",
+      "definition": "Collision with, risk of collision, or evasive action taken by an aircraft to avoid a vehicle or other aircraft on a runway in use.",
+      "usage_notes": [
+        "Legacy subcategory — current standard uses RI (code 28) per ICAO ANC decision.",
+        "Includes instances where evasive action leads to a later collision off the runway or to consequences other than a collision (e.g., gear collapsing).",
+        "Includes occurrences where an airborne aircraft lands on an aircraft stopped or moving on a runway in use.",
+        "Runway incursions may occur at controlled or uncontrolled airports.",
+        "Note: Changed to RI-VAP as result of ICAO ANC decision in 2004. Now superseded by RI."
+      ],
+      "examples": [
+        "Aircraft landing on occupied runway with another aircraft",
+        "Vehicle crossing active runway causing go-around"
+      ],
+      "phase_of_flight": [
+        "takeoff",
+        "landing",
+        "ground"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "RI",
+        "GCOL",
+        "RE"
+      ],
+      "co_coding_rules": [
+        "Prefer current code RI for new reports. RI-VA retained for legacy data compatibility."
+      ],
+      "exclusions": [],
+      "disambiguation": {
+        "vs_RI": "RI-VA is a legacy subcategory; RI is the current ICAO standard code."
+      },
+      "labeling_keywords": [
+        "runway incursion vehicle",
+        "runway incursion aircraft",
+        "RI-VA",
+        "legacy runway incursion",
+        "vehicle on active runway",
+        "aircraft on active runway"
+      ]
+    },
+    "SCF-NP": {
+      "code": "SCF-NP",
+      "number": 18,
+      "name": "System/Component Failure or Malfunction (Non-Powerplant)",
+      "full_name": "Failure or malfunction of an aircraft system or component – other than the powerplant",
+      "definition": "Failure or malfunction of an aircraft system or component – other than the powerplant.",
+      "usage_notes": [
+        "If the failure renders the aircraft uncontrollable, code as SCF-NP only (not LOC-I or LOC-G). However, if the failure does not render the aircraft uncontrollable but leads to a loss of control, code both SCF-NP and LOC-I or LOC-G.",
+        "Rotorcraft main rotor and tail rotor system, drive system, and flight control failures or malfunctions are coded here.",
+        "Includes errors or failures in software and database systems.",
+        "Includes non-powerplant parts or pieces separating from an aircraft.",
+        "For unmanned aircraft, includes failure or malfunction of ground-based, transmission, or aircraft-based communication systems or components or datalink systems.",
+        "Includes failures/malfunctions of ground-based launch or recovery systems equipment.",
+        "Includes all failures/malfunctions, including those related to or caused by maintenance issues."
+      ],
+      "examples": [
+        "Landing gear failure to extend",
+        "Flight control system failure (hydraulics, fly-by-wire)",
+        "Avionics failure (autopilot, flight director)",
+        "Structural failure (wing, fuselage, empennage)",
+        "Flap/slat failure or asymmetry",
+        "Brake system failure",
+        "Door failure/opening in flight",
+        "Pitot-static system failure",
+        "Navigation system failure (not ATC-caused)",
+        "Rotor system failure (rotorcraft)",
+        "UAV datalink failure"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "SCF-PP",
+        "LOC-I",
+        "LOC-G",
+        "F-NI",
+        "ARC",
+        "ATM"
+      ],
+      "co_coding_rules": [
+        "If failure fully renders aircraft uncontrollable: code SCF-NP only.",
+        "If failure contributes to but does not fully cause loss of control: code SCF-NP + LOC-I or LOC-G.",
+        "Non-combustive explosions (tire burst, pressure bulkhead) = SCF-NP.",
+        "Mechanical fuel system failures (not fuel quality/management) = SCF-NP."
+      ],
+      "exclusions": [
+        "Powerplant (engine) failures — use SCF-PP.",
+        "Fuel quality/management issues — use FUEL.",
+        "ATC/CNS system failures — use ATM."
+      ],
+      "disambiguation": {
+        "vs_SCF-PP": "SCF-NP = all aircraft systems EXCEPT powerplant. SCF-PP = powerplant (engine/propeller/rotor drive) failures.",
+        "vs_FUEL": "SCF-NP = mechanical failure of fuel system components. FUEL = fuel quality, management, or availability issues.",
+        "vs_ATM": "SCF-NP = aircraft-installed system failure. ATM = ATC/CNS ground system failure."
+      },
+      "labeling_keywords": [
+        "system failure",
+        "component failure",
+        "landing gear failure",
+        "hydraulic failure",
+        "flight control failure",
+        "autopilot failure",
+        "structural failure",
+        "flap failure",
+        "brake failure",
+        "avionics failure",
+        "pitot failure",
+        "door failure",
+        "non-powerplant failure",
+        "SCF-NP",
+        "malfunction",
+        "equipment failure"
+      ]
+    },
+    "SCF-PP": {
+      "code": "SCF-PP",
+      "number": 19,
+      "name": "System/Component Failure or Malfunction (Powerplant)",
+      "full_name": "Failure or malfunction of an aircraft system or component – related to the powerplant",
+      "definition": "Failure or malfunction of an aircraft system or component – related to the powerplant.",
+      "usage_notes": [
+        "If the failure renders the aircraft uncontrollable, code as SCF-PP only (not LOC-I or LOC-G). However, if failure does not render aircraft uncontrollable but leads to LOC, code both SCF-PP and LOC-I or LOC-G.",
+        "Includes failures or malfunctions of: propellers, rotors, propeller/main rotor drive train (gearbox, transmission), reversers, and powerplant controls.",
+        "Includes powerplant parts or pieces separating from a powerplant.",
+        "Includes all failures/malfunctions, including those related to or caused by maintenance issues.",
+        "Rotorcraft cyclic, collective, and tail rotor drive and control failures are SCF-NP, not SCF-PP.",
+        "The following fuel-related powerplant problems are coded as FUEL, not SCF-PP: fuel exhaustion; fuel starvation/mismanagement; fuel contamination; wrong fuel; carburetor and induction icing."
+      ],
+      "examples": [
+        "Engine failure (flame out, mechanical failure)",
+        "Engine fire not resulting from impact",
+        "Propeller failure or separation",
+        "Thrust reverser malfunction",
+        "Turbine blade separation",
+        "Engine surging or compressor stall",
+        "Gearbox failure in rotorcraft",
+        "Engine mount failure"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all powered aircraft",
+      "related_codes": [
+        "FUEL",
+        "SCF-NP",
+        "LOC-I",
+        "LOC-G",
+        "F-NI"
+      ],
+      "co_coding_rules": [
+        "If failure fully renders aircraft uncontrollable: code SCF-PP only.",
+        "If failure leads to loss of control without fully rendering uncontrollable: code SCF-PP + LOC-I or LOC-G.",
+        "Fuel-related engine failures — use FUEL, not SCF-PP.",
+        "Rotorcraft tail rotor drive/control failures — use SCF-NP, not SCF-PP."
+      ],
+      "exclusions": [
+        "Fuel exhaustion/starvation/contamination/wrong fuel — use FUEL.",
+        "Carburetor/induction icing — use FUEL.",
+        "Rotorcraft cyclic/collective/tail rotor controls — use SCF-NP."
+      ],
+      "disambiguation": {
+        "vs_SCF-NP": "SCF-PP = powerplant and directly associated systems (propeller, drive train, reverser). SCF-NP = everything else.",
+        "vs_FUEL": "SCF-PP = mechanical engine failure. FUEL = engine failure due to fuel issue (exhaustion, contamination, wrong fuel)."
+      },
+      "labeling_keywords": [
+        "engine failure",
+        "engine fire",
+        "powerplant failure",
+        "engine shutdown",
+        "flameout",
+        "propeller failure",
+        "thrust reverser",
+        "turbine failure",
+        "engine separation",
+        "compressor stall",
+        "gearbox failure",
+        "SCF-PP",
+        "engine malfunction",
+        "power loss"
+      ]
+    },
+    "SEC": {
+      "code": "SEC",
+      "number": 20,
+      "name": "Security Related",
+      "full_name": "Criminal/Security acts which result in accidents or incidents",
+      "definition": "Criminal/Security acts which result in accidents or incidents (per ICAO Annex 13).",
+      "usage_notes": [
+        "While security related acts can lead to accidents as defined by ICAO Annex 13, they are not considered accidents by some organizations. Regardless, these events have similar consequences (serious injury/death and/or substantial aircraft damage) and are categorized as security-related occurrences for prevention purposes only.",
+        "Examples include: (a) hijacking and/or aircraft theft; (b) interference with a crewmember (e.g., unruly passengers); (c) flight control interference; (d) ramp/runway/taxiway security breach; (e) sabotage; (f) suicide; (g) acts of war."
+      ],
+      "examples": [
+        "Aircraft hijacking",
+        "Aircraft theft",
+        "Unruly passenger interfering with crew",
+        "Passenger attempting to access cockpit by force",
+        "Sabotage of aircraft",
+        "Pilot suicide (deliberate flight into terrain)",
+        "Bomb threat or bomb on aircraft",
+        "Acts of war against civil aviation"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "CFIT",
+        "LOC-I"
+      ],
+      "co_coding_rules": [
+        "Deliberate pilot-controlled flight into terrain (suicide) = SEC, not CFIT.",
+        "If a security act also leads to a fire, consider F-NI or F-POST.",
+        "If a security act causes loss of control, the primary code is SEC."
+      ],
+      "exclusions": [
+        "Unintentional incidents are not SEC."
+      ],
+      "disambiguation": {
+        "vs_CFIT": "Deliberate flight into terrain (suicide, terrorism) = SEC. Unintentional controlled flight into terrain = CFIT.",
+        "vs_CABIN": "CABIN covers inadvertent cabin events. SEC covers deliberate criminal acts."
+      },
+      "labeling_keywords": [
+        "hijacking",
+        "sabotage",
+        "security",
+        "unruly passenger",
+        "suicide",
+        "terrorism",
+        "bomb threat",
+        "act of war",
+        "criminal",
+        "flight control interference",
+        "crew interference",
+        "security breach",
+        "SEC",
+        "deliberate act"
+      ]
+    },
+    "TURB": {
+      "code": "TURB",
+      "number": 21,
+      "name": "Turbulence Encounter",
+      "full_name": "In-flight turbulence encounter",
+      "definition": "In-flight turbulence encounter.",
+      "usage_notes": [
+        "Includes encounters with turbulence in clear air (CAT), mountain wave, mechanical, and/or cloud-associated turbulence.",
+        "Wake vortex encounters are also included here.",
+        "Flights into windshear or thunderstorm-related turbulence are coded as WSTRW.",
+        "Includes turbulence encountered by aircraft when operating around or at buildings, structures, and objects."
+      ],
+      "examples": [
+        "Clear air turbulence (CAT) causing passenger injuries",
+        "Mountain wave turbulence causing upset",
+        "Wake vortex encounter on approach",
+        "Mechanical turbulence behind building at aerodrome",
+        "Cloud-associated turbulence (not thunderstorm-related)",
+        "Severe turbulence causing crew injury"
+      ],
+      "phase_of_flight": [
+        "all airborne phases"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "WSTRW",
+        "LOC-I",
+        "CABIN"
+      ],
+      "co_coding_rules": [
+        "Thunderstorm or windshear-related turbulence = WSTRW, not TURB.",
+        "If turbulence leads to loss of control, also code LOC-I.",
+        "If passenger cabin injuries result, also code CABIN."
+      ],
+      "exclusions": [
+        "Turbulence related to thunderstorm or windshear — use WSTRW."
+      ],
+      "disambiguation": {
+        "vs_WSTRW": "TURB = clear air, mountain wave, wake vortex, mechanical turbulence. WSTRW = windshear, thunderstorm, hail, lightning, heavy rain.",
+        "vs_LOC-I": "TURB = the meteorological encounter. LOC-I = if control was lost as a result."
+      },
+      "labeling_keywords": [
+        "turbulence",
+        "CAT",
+        "clear air turbulence",
+        "wake turbulence",
+        "wake vortex",
+        "mountain wave",
+        "chop",
+        "severe turbulence",
+        "moderate turbulence",
+        "mechanical turbulence",
+        "cloud turbulence",
+        "TURB",
+        "passenger injury turbulence"
+      ]
+    },
+    "UIMC": {
+      "code": "UIMC",
+      "number": 100,
+      "name": "Unintended Flight in IMC",
+      "full_name": "Unintended flight in Instrument Meteorological Conditions",
+      "definition": "Unintended flight in Instrument Meteorological Conditions (IMC).",
+      "usage_notes": [
+        "May be used as a precursor to CFIT, LOC-I, or LALT.",
+        "Applicable if the pilot was flying according to Visual Flight Rules (VFR) and by any reason found themselves inadvertently in IMC.",
+        "Only to be used when loss of visual references is encountered.",
+        "Only to be used if the pilot is not qualified to fly in IMC and/or the aircraft is not equipped to fly in IMC."
+      ],
+      "examples": [
+        "VFR pilot inadvertently entering cloud",
+        "VFR pilot encountering fog leading to loss of visual reference",
+        "VFR flight entering precipitation and losing visual reference",
+        "Unqualified IFR flight leading to spatial disorientation"
+      ],
+      "phase_of_flight": [
+        "all airborne phases"
+      ],
+      "aircraft_applicability": "all (primarily general aviation VFR operations)",
+      "related_codes": [
+        "CFIT",
+        "LOC-I",
+        "LALT"
+      ],
+      "co_coding_rules": [
+        "UIMC is often a precursor — code UIMC and the resulting event (CFIT, LOC-I, LALT) together.",
+        "Do not use UIMC if the pilot is qualified and the aircraft is equipped for IFR."
+      ],
+      "exclusions": [
+        "IFR-qualified pilots/aircraft encountering IMC — not UIMC.",
+        "Intentional IMC flight — not UIMC."
+      ],
+      "disambiguation": {
+        "vs_CFIT": "UIMC = the act of entering IMC unintentionally. CFIT = the resulting terrain encounter. Often coded together.",
+        "vs_LOC-I": "UIMC = entering IMC. LOC-I = losing control (often the result of UIMC)."
+      },
+      "labeling_keywords": [
+        "IMC",
+        "inadvertent IMC",
+        "VFR into IMC",
+        "unintended IMC",
+        "inadvertent cloud entry",
+        "loss of visual reference",
+        "VFR pilot in cloud",
+        "UIMC",
+        "instrument conditions",
+        "spatial disorientation",
+        "inadvertent instrument conditions"
+      ]
+    },
+    "USOS": {
+      "code": "USOS",
+      "number": 22,
+      "name": "Undershoot/Overshoot",
+      "full_name": "A touchdown off the runway surface",
+      "definition": "A touchdown off the runway surface.",
+      "usage_notes": [
+        "An undershoot/overshoot of a runway/helipad/helideck occurs in close proximity to the runway/helipad/helideck and includes offside touchdowns and any occurrence where the landing gear touches down off the runway/helipad/helideck surface.",
+        "Off-airport emergency landings are excluded from this category.",
+        "To be used for occurrences during the landing phase.",
+        "Includes offside touchdowns on heliports, helidecks, and other defined helicopter operating areas (does not include helicopter unprepared or natural landing sites).",
+        "Do NOT use ARC in conjunction with USOS."
+      ],
+      "examples": [
+        "Aircraft touches down short of runway threshold (undershoot)",
+        "Aircraft touches down beyond runway end (long landing/overshoot)",
+        "Helicopter touches down off the helipad edge",
+        "Offside touchdown on taxiway adjacent to runway",
+        "Aircraft touches down on grass before reaching runway"
+      ],
+      "phase_of_flight": [
+        "landing"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "RE",
+        "CFIT",
+        "LOC-I"
+      ],
+      "co_coding_rules": [
+        "Do NOT code USOS and ARC together.",
+        "If USOS results in the aircraft leaving the airport area, consider also RE.",
+        "USOS may be coded alongside CFIT if it was an inflight terrain encounter leading to off-runway touchdown."
+      ],
+      "exclusions": [
+        "Off-airport emergency landings.",
+        "Helicopter natural/unprepared landing sites."
+      ],
+      "disambiguation": {
+        "vs_ARC": "USOS = touchdown off the runway (wrong place). ARC = abnormal contact on the intended runway (wrong manner). Do NOT use together.",
+        "vs_RE": "USOS = touching down in the wrong place. RE = leaving the runway surface after touchdown or during takeoff roll.",
+        "vs_CFIT": "CFIT = inflight terrain encounter. USOS = landing short/long of the runway."
+      },
+      "labeling_keywords": [
+        "undershoot",
+        "overshoot",
+        "short landing",
+        "long landing",
+        "touchdown short",
+        "before threshold",
+        "past runway end",
+        "offside touchdown",
+        "helipad miss",
+        "USOS",
+        "runway undershoot",
+        "runway overshoot"
+      ]
+    },
+    "WILD": {
+      "code": "WILD",
+      "number": 27,
+      "name": "Collision with Wildlife",
+      "full_name": "Collision with, risk of collision, or evasive action taken by an aircraft to avoid wildlife on a runway or on a helipad/helideck in use",
+      "definition": "Collision with, risk of collision, or evasive action taken by an aircraft to avoid wildlife on a runway or on a helipad/helideck in use.",
+      "usage_notes": [
+        "Includes encounters with wildlife on a runway in use or on any other movement area of the aerodrome.",
+        "Includes instances where evasive action is taken by the flight crew that leads to a collision off the movement area or to consequences other than a collision (e.g., gear collapsing).",
+        "Wildlife encounters may occur at controlled or uncontrolled airports, or on unprepared/natural landing sites.",
+        "Excludes bird strikes, which are coded as BIRD.",
+        "Note: Was previously described as RI-A."
+      ],
+      "examples": [
+        "Deer on runway requiring rejected takeoff",
+        "Coyote on runway during landing causing go-around",
+        "Aircraft swerving to avoid deer on runway causing excursion",
+        "Moose on runway at night",
+        "Rabbits on runway at uncontrolled airport"
+      ],
+      "phase_of_flight": [
+        "takeoff",
+        "landing",
+        "ground movement"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "BIRD",
+        "RE",
+        "LOC-G",
+        "RI"
+      ],
+      "co_coding_rules": [
+        "If wildlife encounter leads to evasive action causing RE, also code RE.",
+        "If evasive action causes LOC-G, also code LOC-G.",
+        "WILD is for non-bird wildlife; birds are BIRD."
+      ],
+      "exclusions": [
+        "Bird strikes — use BIRD."
+      ],
+      "disambiguation": {
+        "vs_BIRD": "WILD = non-bird wildlife (mammals, reptiles, etc.). BIRD = birds only.",
+        "vs_RI": "WILD = wildlife on movement area. RI = vehicle/aircraft/person incursion."
+      },
+      "labeling_keywords": [
+        "wildlife",
+        "deer on runway",
+        "animal on runway",
+        "coyote",
+        "moose",
+        "wildlife strike",
+        "non-bird wildlife",
+        "WILD",
+        "mammal on runway",
+        "animal evasion"
+      ]
+    },
+    "WSTRW": {
+      "code": "WSTRW",
+      "number": 23,
+      "name": "Windshear or Thunderstorm",
+      "full_name": "Flight into windshear or thunderstorm",
+      "definition": "Flight into windshear or thunderstorm.",
+      "usage_notes": [
+        "Includes flight into windshear and/or thunderstorm-related weather.",
+        "Includes in-flight events related to hail.",
+        "Includes events related to lightning strikes.",
+        "Includes events related to heavy rain (not just in a thunderstorm).",
+        "Icing and turbulence encounters are coded separately (see ICE and TURB)."
+      ],
+      "examples": [
+        "Aircraft encountering microburst on approach",
+        "Aircraft struck by lightning",
+        "Windshear on final approach causing airspeed loss",
+        "Hail damage to aircraft during cruise",
+        "Aircraft flying through thunderstorm cell",
+        "Heavy rain causing engine surge",
+        "Windshear during takeoff causing tail strike"
+      ],
+      "phase_of_flight": [
+        "all airborne phases"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [
+        "TURB",
+        "ICE",
+        "LOC-I",
+        "F-NI"
+      ],
+      "co_coding_rules": [
+        "Thunderstorm-related turbulence = WSTRW, not TURB.",
+        "Thunderstorm-related icing = code both WSTRW and ICE.",
+        "If windshear/thunderstorm leads to LOC, also code LOC-I.",
+        "Lightning causing system fire = code both WSTRW and F-NI."
+      ],
+      "exclusions": [
+        "Non-thunderstorm-related turbulence (CAT, mountain wave, wake vortex) — use TURB.",
+        "Non-thunderstorm icing — use ICE."
+      ],
+      "disambiguation": {
+        "vs_TURB": "WSTRW = windshear, thunderstorm, hail, lightning, heavy rain. TURB = clear air, wake vortex, mountain wave, mechanical turbulence.",
+        "vs_ICE": "WSTRW = storm/windshear encounter. ICE = structural icing accumulation. Thunderstorm icing codes both."
+      },
+      "labeling_keywords": [
+        "windshear",
+        "thunderstorm",
+        "microburst",
+        "lightning strike",
+        "hail",
+        "heavy rain",
+        "WSTRW",
+        "wind shear",
+        "downdraft",
+        "convective weather",
+        "storm penetration",
+        "lightning",
+        "hail damage",
+        "storm encounter"
+      ]
+    },
+    "OTHR": {
+      "code": "OTHR",
+      "number": 98,
+      "name": "Other",
+      "full_name": "Any occurrence not covered under another category",
+      "definition": "Any occurrence not covered under another category.",
+      "usage_notes": [
+        "This category includes any occurrence type that is not covered by any other category.",
+        "Use as a last resort — review all 35 other categories before assigning OTHR.",
+        "Historically, bird strikes were sometimes coded as OTHR before BIRD was added. Update historic records where applicable."
+      ],
+      "examples": [
+        "Occurrence type with no matching ICAO category",
+        "Unique or rare event not fitting any standard category"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [],
+      "co_coding_rules": [
+        "Always attempt to assign a specific category before using OTHR.",
+        "OTHR may be used in combination with another code if part of the event is categorized."
+      ],
+      "exclusions": [],
+      "disambiguation": {
+        "vs_UNK": "OTHR = event is understood but doesn't fit a category. UNK = insufficient information to categorize."
+      },
+      "labeling_keywords": [
+        "other",
+        "uncategorized",
+        "miscellaneous",
+        "other occurrence",
+        "OTHR"
+      ]
+    },
+    "UNK": {
+      "code": "UNK",
+      "number": 99,
+      "name": "Unknown or Undetermined",
+      "full_name": "Insufficient information exists to categorize the occurrence",
+      "definition": "Insufficient information exists to categorize the occurrence.",
+      "usage_notes": [
+        "Includes cases where the aircraft is missing.",
+        "Includes those occurrences where there is not enough information at hand to classify the occurrence, or where additional information is expected in due course to better classify the occurrence."
+      ],
+      "examples": [
+        "Missing aircraft with unknown cause",
+        "Occurrence under investigation with insufficient data",
+        "Preliminary report with no cause determined yet"
+      ],
+      "phase_of_flight": [
+        "all"
+      ],
+      "aircraft_applicability": "all",
+      "related_codes": [],
+      "co_coding_rules": [
+        "UNK should be replaced with the appropriate code once sufficient information is available.",
+        "May be used temporarily during active investigations."
+      ],
+      "exclusions": [],
+      "disambiguation": {
+        "vs_OTHR": "UNK = cause/category is not known. OTHR = cause/category is known but doesn't fit any standard code."
+      },
+      "labeling_keywords": [
+        "unknown",
+        "undetermined",
+        "missing aircraft",
+        "under investigation",
+        "insufficient information",
+        "UNK",
+        "unclassified",
+        "cause unknown",
+        "pending investigation"
+      ]
+    }
+  },
+  "labeling_guidance": {
+    "multi_coding_principle": "ICAO occurrence categories are NOT mutually exclusive. A single occurrence will often be assigned 2–4 codes simultaneously. Always consider co-coding rules for each assigned code.",
+    "priority_rules": [
+      "FUEL takes priority over SCF-PP for fuel-quality/management engine issues.",
+      "If a system failure fully renders aircraft uncontrollable: SCF only (no LOC).",
+      "If a system failure contributes to but does not fully cause LOC: SCF + LOC.",
+      "F-POST is never standalone — always paired with primary occurrence code.",
+      "CFIT and LOC-I are mutually exclusive for the same event.",
+      "CFIT and LALT are mutually exclusive.",
+      "ARC and USOS must not be coded together.",
+      "Carburetor/induction icing = FUEL (not ICE).",
+      "Suicide/deliberate impact = SEC (not CFIT).",
+      "Bird strikes = BIRD; other wildlife on runway = WILD."
+    ],
+    "semantic_groups": {
+      "aircraft_systems": [
+        "SCF-NP",
+        "SCF-PP",
+        "FUEL",
+        "F-NI",
+        "F-POST"
+      ],
+      "flight_control_and_deviation": [
+        "LOC-I",
+        "LOC-G",
+        "AMAN",
+        "UIMC",
+        "CFIT"
+      ],
+      "weather_and_environment": [
+        "TURB",
+        "ICE",
+        "WSTRW",
+        "BIRD",
+        "WILD"
+      ],
+      "ground_operations": [
+        "GCOL",
+        "RAMP",
+        "RI",
+        "RI-O",
+        "RI-VA",
+        "RE",
+        "ARC",
+        "USOS"
+      ],
+      "airspace_and_atm": [
+        "MAC",
+        "ATM",
+        "LALT"
+      ],
+      "safety_and_emergency": [
+        "EVAC",
+        "EXTL",
+        "SEC",
+        "CABIN"
+      ],
+      "aerodrome_infrastructure": [
+        "ADRM"
+      ],
+      "specialty_operations": [
+        "GTOW",
+        "LOLI",
+        "EXTL"
+      ],
+      "catchall": [
+        "OTHR",
+        "UNK"
+      ]
+    },
+    "common_co_coding_pairs": [
+      {
+        "codes": [
+          "LOC-I",
+          "ICE"
+        ],
+        "scenario": "Icing-induced loss of control"
+      },
+      {
+        "codes": [
+          "LOC-I",
+          "TURB"
+        ],
+        "scenario": "Turbulence-induced loss of control"
+      },
+      {
+        "codes": [
+          "LOC-I",
+          "SCF-NP"
+        ],
+        "scenario": "System failure contributing to (not fully causing) LOC"
+      },
+      {
+        "codes": [
+          "SCF-PP",
+          "F-NI"
+        ],
+        "scenario": "Engine fire not from impact"
+      },
+      {
+        "codes": [
+          "RE",
+          "LOC-G"
+        ],
+        "scenario": "Loss of directional control leading to runway excursion"
+      },
+      {
+        "codes": [
+          "RE",
+          "RI"
+        ],
+        "scenario": "Deliberate runway excursion to avoid runway incursion"
+      },
+      {
+        "codes": [
+          "CFIT",
+          "UIMC"
+        ],
+        "scenario": "VFR into IMC leading to terrain impact"
+      },
+      {
+        "codes": [
+          "AMAN",
+          "LOC-I"
+        ],
+        "scenario": "Abrupt manoeuvre resulting in loss of control"
+      },
+      {
+        "codes": [
+          "EXTL",
+          "RAMP"
+        ],
+        "scenario": "External load incident with ground handling role"
+      },
+      {
+        "codes": [
+          "LOC-I",
+          "LALT"
+        ],
+        "scenario": "Loss of control during intentional low-level operations"
+      },
+      {
+        "codes": [
+          "SCF-PP",
+          "LOC-I"
+        ],
+        "scenario": "Engine failure contributing to inflight LOC"
+      },
+      {
+        "codes": [
+          "BIRD",
+          "SCF-PP"
+        ],
+        "scenario": "Bird ingestion causing engine failure"
+      },
+      {
+        "codes": [
+          "ANY",
+          "F-POST"
+        ],
+        "scenario": "Post-impact fire following any primary accident"
+      }
+    ]
+  }
+}

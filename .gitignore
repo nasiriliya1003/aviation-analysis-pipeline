@@ -1,0 +1,28 @@
+# Ignore Python virtual environment
+venv/
+.env/
+*.env
+
+# Ignore Python cache folders
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore model outputs and experiments
+aviation_bert_outputs/
+aviation_visualizations_*/
+model_experiments_*/
+
+# Ignore dataset files (if dataset shouldn't be committed)
+*.csv
+*.tsv
+*.xlsx
+
+# Ignore log files
+*.log
+
+# Ignore temporary files
+*.tmp
+*.swp
+.DS_Store
