@@ -106,8 +106,8 @@ LABELER_CONFIG = {
 
     # OpenAI-compatible API settings
     # Set OPENAI_API_KEY and optionally OPENAI_BASE_URL as environment variables
-    "model"           : "gpt...",
-    "api_base_url"    : os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+    "model"           : "claude-3-7-sonnet-20250219-v1:0",
+    "api_base_url"    : os.getenv("OPENAI_BASE_URL", "https://ai-gateway.andrew.cmu.edu/"),
     "api_key_env"     : "OPENAI_API_KEY",      # name of the env var holding the key
 
     # Labeling settings

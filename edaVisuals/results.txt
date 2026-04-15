@@ -1,0 +1,57 @@
+======================================================================
+  AVIATION SAFETY DATASET — EDA RESULTS SUMMARY
+======================================================================
+
+  Dataset span     : 2025 – 2026
+  Total records    : 6,471
+  Fatal incidents  : 1,401  (21.7%)
+  Total fatalities : 23,662
+  Max (1 event)    : 1,692
+
+──────────────────────────────────────────────────────────────────────
+  NARRATIVE STATISTICS
+──────────────────────────────────────────────────────────────────────
+  Word count   mean=   225.0  median=    153  min=    9  max=   5008
+  Sentence ct  mean=     8.3  median=      6  min=    1  max=    198
+  Char count   mean=  1403.3  median=    949  min=   57  max=  31983
+  Token est    mean=   350.5  median=    237  min=   14  max=   7995
+
+──────────────────────────────────────────────────────────────────────
+  PHASE OF FLIGHT (top 8)
+──────────────────────────────────────────────────────────────────────
+  Landing                        1,989
+  En route                       1,335
+  Standing                         613
+  Approach                         577
+  Take off                         561
+  Unknown                          505
+  Taxi                             401
+  Initial climb                    290
+
+──────────────────────────────────────────────────────────────────────
+  NATURE OF OPERATION (top 8)
+──────────────────────────────────────────────────────────────────────
+  Passenger - Scheduled                         2,438
+  Cargo                                           749
+  Passenger - Non-Scheduled/charter/Air Taxi      565
+  Military                                        419
+  Ferry/positioning                               364
+  Unknown                                         315
+  Executive                                       296
+  Private                                         269
+
+──────────────────────────────────────────────────────────────────────
+  TOP 10 COUNTRIES BY INCIDENTS
+──────────────────────────────────────────────────────────────────────
+  United States of America                 2,016
+  Canada                                     363
+  Russia                                     249
+  United Kingdom                             194
+  Brazil                                     173
+  Indonesia                                  157
+  Congo (Democratic Republic)                126
+  Venezuela                                  117
+  Germany                                    115
+  Mexico                                     112
+
+======================================================================

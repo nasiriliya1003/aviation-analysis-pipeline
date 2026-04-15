@@ -1,29 +1,56 @@
-# ── Core data ──────────────────────────────────────────────────────────────
-pandas>=1.5.0
-numpy>=1.23.0
+# ── requirements.txt — Aviation BERT Experiment (lightweight install) ─────────
+#
+# INSTALLATION ORDER MATTERS — follow the three steps below.
+#
+# ─── Step 1: PyTorch (install BEFORE everything else) ──────────────────────
+#
+#   CPU-only (any machine, ~250 MB):
+#     pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+#
+#   CUDA 11.8 GPU (~2.4 GB):
+#     pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cu118
+#
+#   CUDA 12.1 GPU (~2.4 GB):
+#     pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+#
+# ─── Step 2: Core dependencies (this file) ─────────────────────────────────
+#     pip install -r requirements.txt
+#
+# ─── Step 3: Model cache warm-up (optional but recommended) ────────────────
+#   Downloads all 4 models once so runs are instant afterwards:
+#     python -c "
+#     from transformers import AutoTokenizer, AutoModelForSequenceClassification
+#     for m in ['bert-base-uncased','roberta-base',
+#               'distilbert-base-uncased','allenai/longformer-base-4096']:
+#         AutoTokenizer.from_pretrained(m)
+#         AutoModelForSequenceClassification.from_pretrained(m, num_labels=2)
+#         print(m, 'cached')
+#     "
+# ───────────────────────────────────────────────────────────────────────────
 
-# ── Scraper ─────────────────────────────────────────────────────────────────
-requests>=2.28.0
-beautifulsoup4>=4.11.0
-tqdm>=4.64.0
+# ── Core data ───────────────────────────────────────────────────────────────
+pandas>=2.0,<3
+numpy>=1.24,<3
 
-# ── EDA & visualisation ─────────────────────────────────────────────────────
-matplotlib>=3.6.0
-seaborn>=0.12.0
-scipy>=1.9.0
-wordcloud>=1.9.0
+# ── Transformer stack ────────────────────────────────────────────────────────
+# Pin transformers to avoid warmup_ratio deprecation warning (fixed in script)
+transformers>=4.36,<5
+tokenizers>=0.15
+accelerate>=0.26         # required by Trainer for multi-device support
 
-# ── LLM labeller ────────────────────────────────────────────────────────────
-openai>=1.10.0
-httpx>=0.24.0
-backoff>=2.2.0
+# ── Speed-up fix 9: pre-tokenisation cache ───────────────────────────────────
+# The datasets library is used to tokenise each split once and persist to disk.
+# Without it the script falls back to the original per-sample tokenisation.
+datasets>=2.14
 
-# ── BERT experiment ──────────────────────────────────────────────────────────
-torch>=2.0.0
-transformers>=4.35.0
-scikit-learn>=1.2.0
-chardet>=5.0.0
+# ── Metrics & ML utilities ──────────────────────────────────────────────────
+scikit-learn>=1.3
 
-# ── Optional: speeds up tokenisation ────────────────────────────────────────
-tokenizers>=0.15.0
-accelerate>=0.24.0
+# ── Visualisation ───────────────────────────────────────────────────────────
+matplotlib>=3.7
+seaborn>=0.12
+
+# ── NOT included (install separately — see Step 1) ──────────────────────────
+# torch          → install via the index URL above to match your hardware
+# torchaudio     → not needed
+# torchvision    → not needed
